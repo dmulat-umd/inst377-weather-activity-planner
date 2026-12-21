@@ -11,7 +11,7 @@
     npm install
 
 5. Create a .env file in the main project directory
-6. Put these environmental variables in there
+6. Add the following environmental variables:
 
     SUPABASE_URL= your supabase url
     SUPABASE_KEY= your supabase key
