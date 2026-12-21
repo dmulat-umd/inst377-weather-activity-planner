@@ -31,6 +31,4 @@ https://inst377-weather-activity-planner-ed.vercel.app
 
 ## Developer Manual
 
-[View Developer Manual](#developer-manual)
-
-[Separate Developer Manual](docs/DeveloperManual.md)
+[View Developer Manual](docs/DeveloperManual.md)
