@@ -6,7 +6,7 @@
 1. Clone the GitHub repository.
 2. Open the project folder in VS Code.
 3. Make sure Node.js and npm are installed
-4. Run the following command in your terminal to install the dependencies:
+4. Run the command below in your terminal to install the dependencies:
 
     npm install
 
