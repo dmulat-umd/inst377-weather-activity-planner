@@ -1,0 +1,74 @@
+<html>
+    <head>
+        <title>Weather Activity Planner</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js" defer></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </head>
+    <body>
+        <nav>
+            <h2>Weather Activity Planner</h2>
+            <div>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="help.html">Help</a>
+            </div>
+        </nav>
+
+        <main>
+            <h1>Weather Activity Planner</h1>
+            <p>Find out if the weather is suitable for your outdoor activities</p>
+
+            <form onsubmit="getWeather(); return false;">
+                <input type="text" id="city" placeholder="Enter a city" required>
+                <button type="submit">Search</button>
+            </form>
+
+            <h2>Select an Activity</h2>
+
+            <select id="activity" onchange="changeActivity()">
+                <option value="Volleyball">Volleyball</option>
+                <option value="Running">Running</option>
+                <option value="Walking">Walking</option>
+                <option value="Cycling">Cycling</option>
+                <option value="Soccer">Soccer</option>
+            </select>
+
+            <div class="weatherContainer">
+
+                <div class="card">
+                    <h2>Current Weather</h2>
+                    <p id="location">Location: --</p>
+                    <p id="temperature">Temperature: --</p>
+                    <p id="humidity">Humidity: --</p>
+                    <p id="windSpeed">Wind Speed: --</p>
+                    <p id="precipitation">Precipitation: --</p>
+                    <p id="conditions">Conditions: --</p>
+                </div>
+
+                <div class="card">
+                    <h2>Activity Recommendation</h2>
+                    <p id="recommendation">Search for a city to get started.</p>
+                    <h3 id="score">-- / 100</h3>
+                    <p id="warning"></p>
+                </div>
+
+            </div>
+
+            <div class="card">
+                <h2>Top Recommended Activities</h2>
+                <p id="topActivities"></p>
+                <canvas id="activityChart"></canvas>
+            </div>
+
+            <div class="card">
+                <h2>Saved Favorites</h2>
+                <button onclick="saveFavorite()">Save Favorite</button>
+                <div id="favorites"></div>
+            </div>
+
+        </main>
+
+    </body>
+</html>

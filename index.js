@@ -1,7 +1,6 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
-const { isValidStateAbbreviation } = require('usa-state-validator');
 const dotenv = require('dotenv');
 
 const app = express();
@@ -17,50 +16,45 @@ const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
 app.get('/', (req, res) => {
-  res.sendFile('public/Customers.html', { root: __dirname });
+  res.sendFile('public/index.html', { root: __dirname });
 });
 
-app.get('/customers', async (req, res) => {
-  console.log('Attempting to get all Customers');
+app.get('/favorites', async (req, res) => {
+  console.log('Attempting to get all favorites');
 
-  const { data, error } = await supabase.from('customer').select();
+  const { data, error } = await supabase.from('favorites').select();
 
   if (error) {
     console.log(`Error: ${JSON.stringify(error)}`);
     res.statusCode = 500;
     res.json({
-      message: 'An error occurred when attempting to retrieve your data',
+      message: 'An error occurred when retrieving favorites',
     });
   } else {
-    console.log(`Recieved Data: ${JSON.stringify(data)}`);
     res.json(data);
   }
 });
 
-app.post('/customer', async (req, res) => {
-  console.log('Attempting to add Customer');
-  console.log(`Request: ${JSON.stringify(req.body)}`);
+app.post('/favorites', async (req, res) => {
+  console.log('Attempting to add favorite');
 
-  const firstName = req.body.firstName;
-  const lastName = req.body.lastName;
-  const state = req.body.state;
+  const city = req.body.city;
+  const activity = req.body.activity;
 
-  if (!isValidStateAbbreviation(state)) {
-    console.log(`State: ${state} is Invalid`);
+  if (!city || !activity) {
     res.statusCode = 400;
     res.json({
-      message: `${state} is not a valid 2 Letter Abbreviation for a state`,
+      message: 'City and activity are required',
     });
     return;
   }
 
   const { data, error } = await supabase
-    .from('customer')
+    .from('favorites')
     .insert([
       {
-        customer_first_name: firstName,
-        customer_last_name: lastName,
-        customer_state: state,
+        city: city,
+        activity: activity,
       },
     ])
     .select();
@@ -69,11 +63,44 @@ app.post('/customer', async (req, res) => {
     console.log(`Error: ${JSON.stringify(error)}`);
     res.statusCode = 500;
     res.json({
-      message: 'An error occurred when attempting to save your data',
+      message: 'An error occurred when saving your favorite',
     });
   } else {
-    console.log(`Saved Data: ${JSON.stringify(data)}`);
     res.json(data);
+  }
+});
+
+
+app.get('/weather', async (req, res) => {
+  const city = req.query.city;
+
+  if (!city) {
+    res.status(400).json({
+      message: 'City is required',
+    });
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `https://api.apilayer.net/weatherstack/current?access_key=${process.env.WEATHERSTACK_KEY}&query=${encodeURIComponent(city)}&units=f`
+    );
+
+    const data = await response.json();
+    console.log(response.status);
+    console.log(data);
+
+    if (!response.ok || data.error) {
+      res.status(502).json({
+        message: 'Unable to retrieve weather data',
+      });
+    } else {
+      res.json(data);
+    }
+  } catch (error) {
+    res.status(500).json({
+      message: 'An error occurred when retrieving weather',
+    });
   }
 });
 
